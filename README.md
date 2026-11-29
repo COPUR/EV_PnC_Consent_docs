@@ -1,40 +1,11 @@
 # EV_PnC_Consent_docs
 
-Architecture, ADRs, PRD/HLD, specs (RC-*), legal-basis matrix, threat model, Well-Architected review records.
+Architecture, ADRs (`0001`–`0003`), 31-requirement `RC-*` specification ([roaming-consent-spec.md](specs/roaming-consent-spec.md)), KVKK Art. 5/9 legal-basis matrix ([kvkk-legal-basis-matrix.md](compliance/kvkk-legal-basis-matrix.md)), STRIDE threat model ([stride-threat-model.md](security/stride-threat-model.md)), AWS Well-Architected review ([well-architected-review.md](architecture/well-architected-review.md)), and PlantUML diagrams.
 
-Part of the **EV Owners Roaming Consent** project: a central, neutral consent registry and decision point for EV owners' roaming data (which hub may receive which data, for which purpose, under which KVKK safeguard). Repo family plan: `repo-plan/consent/README.md` in the project files.
+## Verification
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 tools/validate_docs.py
+PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
+```
 
-## Scope
-
-- Specs and acceptance features moved from project files `roaming-consent/`
-- ADRs, C4 and sequence diagrams (Mermaid)
-- Legal-basis matrix and purpose catalogue rationale (no signed contracts)
-- Threat model (STRIDE) and Well-Architected review log
-
-## Requirements
-
-all (see `EV_PnC_Consent_docs`, specs from `roaming-consent/spec.md`)
-
-## Tech stack
-
-MkDocs, Mermaid
-
-## Infrastructure (BOM)
-
--
-
-## Scaling
-
-Docs only
-
-## Ownership
-
-Architect + DPO · Visibility: public · Wave 1: now (Phase 0–1, Nov 2026 – Feb 2027)
-
-## Status
-
-Scaffold only. Not production ready.
-
-## License
-
-Apache-2.0 (proposed)
+Apache-2.0.

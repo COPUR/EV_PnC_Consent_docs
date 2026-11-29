@@ -1,0 +1,14 @@
+@startuml
+title Revocation Propagation <=15m (RC-REV-003)
+actor Driver
+participant Registry
+queue Kafka
+participant PDP
+participant EMSP
+participant Hub
+Driver -> Registry : Revoke Grant
+Registry -> Kafka : ev.consent.grant-changed.v1 (REVOKED)
+Kafka -> PDP : Immediate DENY
+Kafka -> EMSP : Invalidate Token
+EMSP -> Hub : Revoke Token (<=15m SLA)
+@enduml

@@ -1,0 +1,13 @@
+@startuml
+title EV_PnC_Consent — Container Architecture
+actor Driver
+[Consent Registry (Java 26)] as Reg
+[Consent Decision PDP (Java 26)] as PDP
+queue "Kafka ev.consent.*" as Kafka
+storage "WORM Audit (>=13m)" as WORM
+Driver --> Reg : Grant / Revoke
+Reg --> Kafka : grant-changed & grant-event-logged
+Kafka --> PDP : Projection & Cache Evict
+PDP --> Kafka : decision-logged
+Kafka --> WORM : Archive
+@enduml
