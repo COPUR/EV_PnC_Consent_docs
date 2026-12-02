@@ -20,8 +20,8 @@ Source: [revocation-sequence.puml](architecture/diagrams/revocation-sequence.pum
 
 ## Verification
 ```bash
-PYTHONDONTWRITEBYTECODE=1 python3 tools/validate_docs.py
-PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
+go vet ./... && go test -race -v ./...
+go run ./cmd/consent-docs-check
 ```
 
 Apache-2.0.
