@@ -18,10 +18,27 @@ Source: [consent-c4-containers.puml](architecture/diagrams/consent-c4-containers
 
 Source: [revocation-sequence.puml](architecture/diagrams/revocation-sequence.puml)
 
-## Verification
+## How to Run
+
 ```bash
-go vet ./... && go test -race -v ./...
 go run ./cmd/consent-docs-check
 ```
+
+## How to Test
+
+```bash
+go vet ./... && go test -race -v ./...
+gitleaks detect --source . --verbose
+```
+
+## Ownership
+
+Owning squad: **CON Consent** (`consent-agent`, Kaneo board `CON`, MCP port `7102`) · Visibility: public · Wave 1.
+
+## DORA Baseline
+
+- First merged PR: `#2` (`2026-10-27T20:44:09Z`, `Add CI auditor workflow and .gitleaks.toml`)
+- Latest merged PR recorded at baseline: `#8` (`2026-12-15T05:49:24Z`)
+- Merged PR count: `4` over `48.38` days (`0.58` merges/week; first PR lead time `34.12h`, median lead time `23.40h`)
 
 Apache-2.0.
